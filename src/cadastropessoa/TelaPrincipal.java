@@ -23,6 +23,7 @@ public class TelaPrincipal extends javax.swing.JFrame {
     public TelaPrincipal() {
         initComponents();
         adicionarMenuProduto();
+        adicionarMenuVenda();
         atualizarBaseDados();
         
         /*
@@ -241,6 +242,17 @@ public class TelaPrincipal extends javax.swing.JFrame {
             telaCadProduto.setVisible(true);
         });
         jMenu1.insert(itemProduto, 2);
+    }
+
+    //adiciona o item "Venda" no menu Arquivo
+    private void adicionarMenuVenda() {
+        javax.swing.JMenuItem itemVenda = new javax.swing.JMenuItem("Venda");
+        itemVenda.addActionListener(evt -> {
+            TelaVenda telaVenda = new TelaVenda(this);
+            jDesktopPane1.add(telaVenda);
+            telaVenda.setVisible(true);
+        });
+        jMenu1.insert(itemVenda, 3);
     }
 
     public List<Pessoa> getListaPessoa() {
