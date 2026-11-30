@@ -248,7 +248,7 @@ public class TelaPrincipal extends javax.swing.JFrame {
     private void adicionarMenuVenda() {
         javax.swing.JMenuItem itemVenda = new javax.swing.JMenuItem("Venda");
         itemVenda.addActionListener(evt -> {
-            TelaVenda telaVenda = new TelaVenda(this);
+            TelaVendas telaVenda = new TelaVendas();
             jDesktopPane1.add(telaVenda);
             telaVenda.setVisible(true);
         });
