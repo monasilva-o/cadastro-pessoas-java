@@ -50,7 +50,6 @@ public class VendaDAO {
                     ps.setInt(2, item.getProduto().getId());
                     ps.setInt(3, item.getQuantidade());
                     if (ps.executeUpdate() == 0) {
-                        con.rollback();
                         throw new SQLException("Estoque insuficiente para o produto "
                                 + item.getProduto().getNome());
                     }
@@ -67,7 +66,6 @@ public class VendaDAO {
             throw e;
         } finally {
             try {
-                con.setAutoCommit(true);
                 con.close();
             } catch (SQLException ignorada) {
                 // nada a fazer se o fechamento falhar
