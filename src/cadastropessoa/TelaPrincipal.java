@@ -277,7 +277,8 @@ public class TelaPrincipal extends javax.swing.JFrame {
         //atualizar o objeto na posição X dentro do array
         //this.listaPessoa.set(posicao, pessoa);
         if(Conexao.getConexao() != null){
-            PessoaDAO pessoaDAO = new PessoaDAO();            
+            PessoaDAO pessoaDAO = new PessoaDAO(); 
+            pessoa.setId(getListaPessoa().get(posicao).getId());           
             pessoaDAO.atualizar(pessoa);
         }
         atualizarBaseDados();
