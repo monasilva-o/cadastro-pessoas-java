@@ -11,7 +11,7 @@ import javax.swing.JOptionPane;
  *
  * @author Professor
  */
-public class TelaCadPessoa extends javax.swing.JInternalFrame {
+public class TelaCadPessoaJuridica extends javax.swing.JInternalFrame {
 
     private final TelaPrincipal telaPrincipal;
     private int posicao = -1;
@@ -19,7 +19,7 @@ public class TelaCadPessoa extends javax.swing.JInternalFrame {
     /**
      * Creates new form TelaCadPessoa
      */
-    public TelaCadPessoa(TelaPrincipal telaPrincipal) {
+    public TelaCadPessoaJuridica(TelaPrincipal telaPrincipal) {
         initComponents();
         this.telaPrincipal = telaPrincipal;
         this.posicao = -1;
@@ -37,9 +37,13 @@ public class TelaCadPessoa extends javax.swing.JInternalFrame {
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
         txtNome = new javax.swing.JTextField();
         txtEndereco = new javax.swing.JTextField();
         txtEmail = new javax.swing.JTextField();
+        txtCnpj = new javax.swing.JTextField();
+        txtNomeFantasia = new javax.swing.JTextField();
         jButton1 = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
@@ -56,6 +60,10 @@ public class TelaCadPessoa extends javax.swing.JInternalFrame {
         jLabel2.setToolTipText("");
 
         jLabel3.setText("E-mail:");
+
+        jLabel4.setText("CNPJ:");
+
+        jLabel5.setText("Nome fantasia:");
 
         jButton1.setText("Gravar");
         jButton1.addActionListener(new java.awt.event.ActionListener() {
@@ -109,7 +117,9 @@ public class TelaCadPessoa extends javax.swing.JInternalFrame {
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel2)
                             .addComponent(jLabel1)
-                            .addComponent(jLabel3))
+                            .addComponent(jLabel3)
+                            .addComponent(jLabel4)
+                            .addComponent(jLabel5))
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jButton5)
@@ -117,6 +127,8 @@ public class TelaCadPessoa extends javax.swing.JInternalFrame {
                                 .addComponent(txtEndereco, javax.swing.GroupLayout.DEFAULT_SIZE, 223, Short.MAX_VALUE)
                                 .addComponent(txtNome)
                                 .addComponent(txtEmail, javax.swing.GroupLayout.Alignment.TRAILING)
+                                .addComponent(txtCnpj)
+                                .addComponent(txtNomeFantasia)
                                 .addGroup(layout.createSequentialGroup()
                                     .addComponent(jButton1)
                                     .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -141,6 +153,14 @@ public class TelaCadPessoa extends javax.swing.JInternalFrame {
                     .addComponent(jLabel3))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtCnpj, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel4))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtNomeFantasia, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel5))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButton1)
                     .addComponent(jButton2))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -158,10 +178,10 @@ public class TelaCadPessoa extends javax.swing.JInternalFrame {
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // Gravar
         if(camposPreenchidos()){
-            Pessoa pessoa = new Pessoa();
-            pessoa.setNome(txtNome.getText());
-            pessoa.setEndereco(txtEndereco.getText());
-            pessoa.setEmail(txtEmail.getText());
+                PessoaJuridica pessoaJuridica = new PessoaJuridica(
+                    txtNome.getText(), txtEndereco.getText(), txtEmail.getText(),
+                    txtCnpj.getText(), txtNomeFantasia.getText());
+                Pessoa pessoa = pessoaJuridica;
             String mensagem = "";
             //se a variavel posicao == -1 gravar novo registro
             //senão != atualizar registro
@@ -198,9 +218,7 @@ public class TelaCadPessoa extends javax.swing.JInternalFrame {
         posicao--; //posicao = posicao -1;
         if(posicao > -1 ){
             Pessoa pessoa = lstPessoa.get(posicao);
-            txtNome.setText(pessoa.getNome());
-            txtEndereco.setText(pessoa.getEndereco());
-            txtEmail.setText(pessoa.getEmail());
+            exibirPessoa(pessoa);
         }else{
             JOptionPane.showMessageDialog(null,
                     "Não existem mais pessoas no cadastro");
@@ -215,9 +233,7 @@ public class TelaCadPessoa extends javax.swing.JInternalFrame {
         posicao++; //posicao = posicao +1;
         if(posicao < lstPessoa.size()){
             Pessoa pessoa = lstPessoa.get(posicao);
-            txtNome.setText(pessoa.getNome());
-            txtEndereco.setText(pessoa.getEndereco());
-            txtEmail.setText(pessoa.getEmail());
+            exibirPessoa(pessoa);
         }else{
             JOptionPane.showMessageDialog(null,
                     "Não existem mais pessoas no cadastro");
@@ -263,16 +279,12 @@ public class TelaCadPessoa extends javax.swing.JInternalFrame {
            //Exclui o ultino item e volta para o novo ultimo
            posicao = lstPessoa.size() - 1;
            Pessoa p = lstPessoa.get(posicao);
-           txtNome.setText(p.getNome());
-           txtEndereco.setText(p.getEndereco());
-           txtEmail.setText(p.getEmail());
+           exibirPessoa(p);
            JOptionPane.showMessageDialog(null, "Pessoa excluída com sucesso!");
        } else {
            //quando exclui um item do meio, mostra o que "herda" a posição
            Pessoa p = lstPessoa.get(posicao);
-           txtNome.setText(p.getNome());
-           txtEndereco.setText(p.getEndereco());
-           txtEmail.setText(p.getEmail());
+           exibirPessoa(p);
            JOptionPane.showMessageDialog(null, "Pessoa excluída com sucesso!");
        }
     }//GEN-LAST:event_jButton5ActionPerformed
@@ -288,9 +300,13 @@ public class TelaCadPessoa extends javax.swing.JInternalFrame {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JTextField txtCnpj;
     private javax.swing.JTextField txtEmail;
     private javax.swing.JTextField txtEndereco;
     private javax.swing.JTextField txtNome;
+    private javax.swing.JTextField txtNomeFantasia;
     // End of variables declaration//GEN-END:variables
     
     //método para limpar os campos da tela
@@ -298,6 +314,8 @@ public class TelaCadPessoa extends javax.swing.JInternalFrame {
         txtNome.setText("");
         txtEndereco.setText("");
         txtEmail.setText("");
+        txtCnpj.setText("");
+        txtNomeFantasia.setText("");
         txtNome.requestFocusInWindow();
     }
     
@@ -324,7 +342,28 @@ public class TelaCadPessoa extends javax.swing.JInternalFrame {
         if(txtEmail.getText().length() == 0 && resposta){
             resposta = false;
         }
+        if(txtCnpj.getText().length() == 0 && resposta){
+            resposta = false;
+        }
+        if(txtNomeFantasia.getText().length() == 0 && resposta){
+            resposta = false;
+        }
         return resposta;
+    }
+
+    //metodo para mostrar os dados de uma pessoa nos campos da tela
+    private void exibirPessoa(Pessoa pessoa) {
+        txtNome.setText(pessoa.getNome());
+        txtEndereco.setText(pessoa.getEndereco());
+        txtEmail.setText(pessoa.getEmail());
+        if (pessoa instanceof PessoaJuridica) {
+            PessoaJuridica pj = (PessoaJuridica) pessoa;
+            txtCnpj.setText(pj.getCnpj());
+            txtNomeFantasia.setText(pj.getNomeFantasia());
+        } else {
+            txtCnpj.setText("");
+            txtNomeFantasia.setText("");
+        }
     }
 }
 

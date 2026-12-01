@@ -284,15 +284,17 @@ public class TelaPrincipal extends javax.swing.JFrame {
         atualizarBaseDados();
     }
 
-    public void removerPessoaLista(int posicao) {
+        public boolean removerPessoaLista(int posicao) {
         //remover o objeto na posição X dentro do array
         //this.listaPessoa.remove(posicao);
+        boolean excluiu = false;
         if(Conexao.getConexao() != null){
             PessoaDAO pessoaDAO = new PessoaDAO();
             Pessoa pessoa = getListaPessoa().get(posicao);
-            pessoaDAO.excluir(pessoa);
+            excluiu = pessoaDAO.excluir(pessoa);
         }
         atualizarBaseDados();
+        return excluiu;
     }
     
     public void atualizarBaseDados(){

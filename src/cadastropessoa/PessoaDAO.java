@@ -15,7 +15,7 @@ import javax.swing.JOptionPane;
 
 /**
  *
- * @author Professor
+ * 
  */
 public class PessoaDAO {
     
@@ -111,19 +111,25 @@ public class PessoaDAO {
     //Função para excluir uma pessoa
     public boolean excluir(Pessoa p){
         String sql = "DELETE FROM pessoa WHERE id = ?";
-        boolean resposta = false;
-        try{
-            Connection con = Conexao.getConexao();
-            PreparedStatement ps = con.prepareStatement(sql);
+        try (Connection con = Conexao.getConexao();
+             PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, p.getId());
             ps.executeUpdate();
-            resposta = true;
-        }catch(Exception ex){
-            JOptionPane.showMessageDialog(null, 
-                    "Erro ao deletar: " + ex.getMessage());
-            resposta = false;
+            return true;
+        } catch (SQLException ex) {
+            if (ex.getErrorCode() == 1451) {
+                JOptionPane.showMessageDialog(null,
+                        "Esta pessoa não pode ser excluída porque possui "
+                        + "vendas ou produtos vinculados.");
+            } else {
+                JOptionPane.showMessageDialog(null,
+                        "Erro ao deletar: " + ex.getMessage());
+            }
+            return false;
+        } catch (NullPointerException ex) {
+            // Conexao.getConexao() devolve null se não conectar
+            return false;
         }
-        return resposta;
     }
     
     // Função para listar todas as pessoas do 
