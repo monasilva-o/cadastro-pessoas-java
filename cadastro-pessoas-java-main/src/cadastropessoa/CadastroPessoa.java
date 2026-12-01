@@ -4,8 +4,6 @@
  */
 package cadastropessoa;
 
-import javax.swing.JOptionPane;
-
 /**
  *
  * @author Professor

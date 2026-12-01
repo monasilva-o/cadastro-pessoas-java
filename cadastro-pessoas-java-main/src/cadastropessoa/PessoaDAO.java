@@ -15,7 +15,7 @@ import javax.swing.JOptionPane;
 
 /**
  *
- * @author Professor
+ * 
  */
 public class PessoaDAO {
     
